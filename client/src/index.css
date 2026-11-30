@@ -1,0 +1,245 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-serif-luxury: "Noto Serif TC", "Cinzel", Georgia, serif;
+  --font-display-en: "Cinzel", "Noto Serif TC", Georgia, serif;
+  --font-sans-body: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+:root,
+.dark {
+  --radius: 0.75rem;
+  --background: #060608;
+  --foreground: #f5eedc;
+  --card: #111015;
+  --card-foreground: #f5eedc;
+  --popover: #141218;
+  --popover-foreground: #f5eedc;
+  --primary: #d4af37;
+  --primary-foreground: #120e04;
+  --secondary: #1a1720;
+  --secondary-foreground: #e8d5a3;
+  --muted: #19171e;
+  --muted-foreground: #a89a7e;
+  --accent: #241e12;
+  --accent-foreground: #f7e3a1;
+  --destructive: #d94646;
+  --destructive-foreground: #fff5f5;
+  --border: rgba(212, 175, 55, 0.22);
+  --input: rgba(212, 175, 55, 0.28);
+  --ring: rgba(212, 175, 55, 0.65);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans-body);
+    background-color: #060608;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background-color: #060608;
+    overflow-x: hidden;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  a[href],
+  select:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+.font-luxury-serif {
+  font-family: var(--font-serif-luxury);
+}
+
+.font-luxury-en {
+  font-family: var(--font-display-en);
+}
+
+/* Shimmering champagne-gold metallic title text */
+@keyframes goldShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.gold-foil-text {
+  background: linear-gradient(
+    112deg,
+    #9f7720 0%,
+    #d4af37 22%,
+    #fff4c2 46%,
+    #e5be52 62%,
+    #fff6d1 78%,
+    #a87e22 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 6.5s ease-in-out infinite;
+  filter: drop-shadow(0 2px 14px rgba(212, 175, 55, 0.28));
+}
+
+/* 3D gilded double-line luxury card frame with warm outer glow */
+.gilded-card {
+  position: relative;
+  background: linear-gradient(
+    165deg,
+    rgba(24, 21, 18, 0.94) 0%,
+    rgba(12, 11, 14, 0.97) 52%,
+    rgba(20, 17, 13, 0.95) 100%
+  );
+  border: 1.5px solid rgba(226, 189, 86, 0.55);
+  box-shadow:
+    0 0 0 1px rgba(255, 240, 185, 0.14) inset,
+    0 0 46px rgba(212, 175, 55, 0.16),
+    0 24px 64px rgba(0, 0, 0, 0.8);
+}
+
+.gilded-card::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.gilded-subcard {
+  position: relative;
+  background: linear-gradient(
+    160deg,
+    rgba(22, 19, 16, 0.88) 0%,
+    rgba(11, 10, 13, 0.94) 100%
+  );
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  box-shadow:
+    0 0 24px rgba(212, 175, 55, 0.07),
+    0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+/* Tactile champagne gold button */
+.gold-btn {
+  background: linear-gradient(
+    135deg,
+    #b68928 0%,
+    #e5c158 38%,
+    #f9e8a8 52%,
+    #d4af37 72%,
+    #9c731c 100%
+  );
+  color: #161004;
+  border: 1px solid rgba(255, 244, 196, 0.7);
+  box-shadow:
+    0 1px 0 rgba(255, 252, 232, 0.65) inset,
+    0 8px 28px rgba(212, 175, 55, 0.34),
+    0 2px 6px rgba(0, 0, 0, 0.6);
+  transition: transform 0.18s ease, box-shadow 0.22s ease, filter 0.22s ease;
+}
+
+.gold-btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+  box-shadow:
+    0 1px 0 rgba(255, 252, 232, 0.8) inset,
+    0 10px 36px rgba(229, 193, 88, 0.46),
+    0 4px 10px rgba(0, 0, 0, 0.65);
+  transform: translateY(-1px);
+}
+
+.gold-btn:active:not(:disabled) {
+  transform: translateY(0px) scale(0.99);
+}
+
+.gold-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Radiant reveal flash on >50% scratch completion */
+@keyframes goldenBurst {
+  0% {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+  30% {
+    opacity: 0.95;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.55);
+  }
+}
+
+.animate-golden-burst {
+  animation: goldenBurst 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes subtleFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-subtle-float {
+  animation: subtleFloat 4.2s ease-in-out infinite;
+}
+
+/* Custom gold scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0a090d;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.35);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.6);
+}
