@@ -20,14 +20,25 @@ function resolveSslOption(uri: string) {
     : false;
 }
 
+export function getDbSchema(): string | null {
+  const raw = process.env.DB_SCHEMA?.trim();
+  if (!raw || raw === "public") return null;
+  if (!/^[a-zA-Z_][a-zA-Z0-9_]{0,62}$/.test(raw)) {
+    throw new Error(`Invalid DB_SCHEMA: ${raw}`);
+  }
+  return raw;
+}
+
 export function getPgPool(): Pool | null {
   if (!_pool && process.env.DATABASE_URL) {
+    const schema = getDbSchema();
     _pool = new Pool({
       connectionString: process.env.DATABASE_URL,
       max: 10,
       idleTimeoutMillis: 30_000,
       connectionTimeoutMillis: 15_000,
       ssl: resolveSslOption(process.env.DATABASE_URL),
+      ...(schema ? { options: `-c search_path=${schema}` } : {}),
     });
   }
   return _pool;

@@ -22,7 +22,7 @@ import {
   parseAdminToken,
   verifyPassword,
 } from "./adminAuth";
-import { getDb, getPgPool } from "./db";
+import { getDb, getDbSchema, getPgPool } from "./db";
 
 const SEED_VERSION = "v1";
 const DEFAULT_ADMIN_PASSWORD = "admin1234";
@@ -239,13 +239,19 @@ function generateSerialCodeString(prefix: string): string {
 }
 
 function buildAdvisoryLockKey(scope: string, value: string): string {
-  const digest = createHash("sha256").update(`${scope}:${value}`).digest("hex").slice(0, 32);
-  return `gc_${scope}_${digest}`;
+  const schema = getDbSchema();
+  const effectiveScope = schema ? `${schema}:${scope}` : scope;
+  const digest = createHash("sha256").update(`${effectiveScope}:${value}`).digest("hex").slice(0, 32);
+  return `gc_${effectiveScope}_${digest}`;
 }
 
 async function ensureTablesCreated(): Promise<void> {
   const pool = getPgPool();
   if (!pool) return;
+  const schema = getDbSchema();
+  if (schema) {
+    await pool.query(`CREATE SCHEMA IF NOT EXISTS "${schema}"`);
+  }
   await pool.query(`
     CREATE TABLE IF NOT EXISTS users (
       id SERIAL PRIMARY KEY,
