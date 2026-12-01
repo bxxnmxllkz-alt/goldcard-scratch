@@ -244,7 +244,7 @@ export default function Home() {
             <Sparkles className="h-3.5 w-3.5 text-[#f7e3a1]" />
             <span>VIP 年度尊榮盛典</span>
             <span className="text-[#d4af37]/50">|</span>
-            <span>{data?.settings.eventPeriod ?? "12/1 ~ 12/31"}</span>
+            <span>{data?.settings.eventPeriod ?? "12/1 ~ 12/15"}</span>
           </div>
 
           <h1 className="font-luxury-serif gold-foil-text text-4xl font-black tracking-[0.08em] sm:text-6xl leading-[1.18]">
@@ -263,7 +263,7 @@ export default function Home() {
               <Calendar className="h-4 w-4 shrink-0 text-[#e8c975]" />
               <span className="text-[#a8956d]">活動時間</span>
               <strong className="font-semibold text-[#fbf1c7]">
-                {data?.settings.eventPeriod ?? "12/1 ~ 12/31"}
+                {data?.settings.eventPeriod ?? "12/1 ~ 12/15"}
               </strong>
             </div>
             <div className="gilded-subcard flex items-center justify-center gap-2 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm">

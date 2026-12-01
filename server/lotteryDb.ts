@@ -350,7 +350,7 @@ export async function ensureSeeded(): Promise<void> {
       await seedDefaultSetting(SETTING_KEYS.participationMode, "serial_code");
       await seedDefaultSetting(SETTING_KEYS.eventTitle, "歲末狂歡刮刮樂");
       await seedDefaultSetting(SETTING_KEYS.eventSubtitle, "張張有獎・絕無銘謝惠顧");
-      await seedDefaultSetting(SETTING_KEYS.eventPeriod, "12/1 ~ 12/31");
+      await seedDefaultSetting(SETTING_KEYS.eventPeriod, "12/1 ~ 12/15");
 
       // Always ensure at least one admin account exists (migrates prior password hash if set)
       const existingAdmins = await db
@@ -670,7 +670,7 @@ export async function getPublicSettings() {
     participationMode,
     eventTitle: map.get(SETTING_KEYS.eventTitle) ?? "歲末狂歡刮刮樂",
     eventSubtitle: map.get(SETTING_KEYS.eventSubtitle) ?? "張張有獎・絕無銘謝惠顧",
-    eventPeriod: map.get(SETTING_KEYS.eventPeriod) ?? "12/1 ~ 12/31",
+    eventPeriod: map.get(SETTING_KEYS.eventPeriod) ?? "12/1 ~ 12/15",
   };
 }
 
