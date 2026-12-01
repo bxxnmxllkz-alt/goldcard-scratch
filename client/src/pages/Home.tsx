@@ -535,44 +535,59 @@ export default function Home() {
               HOW TO PARTICIPATE
             </span>
             <h2 className="mt-1 font-luxury-serif gold-foil-text text-2xl sm:text-3xl font-black tracking-wider">
-              三步驟立即開刮
+              三步驟立即開刮（每日最高 9 張）
             </h2>
             <ArtDecoDivider className="my-4" />
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            {[
-              {
-                step: "STEP 1",
-                title: "累積儲值",
-                desc: "單日累積有效儲值每滿 5,000 元，即可獲得 1 組抽獎序號（可累積，每人每日最高 6 組）。",
-              },
-              {
-                step: "STEP 2",
-                title: "領取序號",
-                desc: "儲值後提供平台儲值紀錄給專屬代理，核對無誤即發放專屬抽獎序號。",
-              },
-              {
-                step: "STEP 3",
-                title: "立即抽獎",
-                desc: "於本頁面輸入「會員帳號」與「抽獎序號」即可進行刮獎，100% 必中豪禮！",
-              },
-            ].map(item => (
-              <div
-                key={item.step}
-                className="gilded-subcard relative rounded-2xl p-5"
-              >
-                <div className="font-luxury-en text-xs font-bold tracking-[0.22em] text-[#d4af37]">
-                  {item.step}
-                </div>
-                <h3 className="mt-1.5 font-luxury-serif text-lg font-bold text-[#fbf1c7]">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#c6b58f]">
-                  {item.desc}
-                </p>
+            <div className="gilded-subcard relative rounded-2xl p-5">
+              <div className="font-luxury-en text-xs font-bold tracking-[0.22em] text-[#d4af37]">
+                STEP 1
               </div>
-            ))}
+              <h3 className="mt-1.5 font-luxury-serif text-lg font-bold text-[#fbf1c7]">
+                雙重任務拿序號
+              </h3>
+              <div className="mt-2.5 space-y-2.5 text-xs sm:text-sm leading-relaxed text-[#c6b58f]">
+                <div>
+                  <span className="font-semibold text-[#f7e3a1]">【儲值任務】</span>
+                  單日累積有效儲值每滿 10,000 元，即贈 1 組抽獎序號（可累積，每日上限 6 組）。
+                </div>
+                <div>
+                  <span className="font-semibold text-[#f7e3a1]">【流水任務】</span>
+                  單日累積有效流水達標，再加碼贈送序號（每日上限 3 組，依最高門檻計算）：
+                  <ul className="mt-1.5 space-y-1 pl-3 text-[#d8c8a2]">
+                    <li>• 流水滿 10 萬：加贈 1 組</li>
+                    <li>• 流水滿 20 萬：加贈 2 組</li>
+                    <li>• 流水滿 30 萬：加贈 3 組</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div className="gilded-subcard relative rounded-2xl p-5">
+              <div className="font-luxury-en text-xs font-bold tracking-[0.22em] text-[#d4af37]">
+                STEP 2
+              </div>
+              <h3 className="mt-1.5 font-luxury-serif text-lg font-bold text-[#fbf1c7]">
+                領取序號
+              </h3>
+              <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-[#c6b58f]">
+                達標後提供平台儲值與流水紀錄給專屬代理，核對無誤即發放抽獎序號。
+              </p>
+            </div>
+
+            <div className="gilded-subcard relative rounded-2xl p-5">
+              <div className="font-luxury-en text-xs font-bold tracking-[0.22em] text-[#d4af37]">
+                STEP 3
+              </div>
+              <h3 className="mt-1.5 font-luxury-serif text-lg font-bold text-[#fbf1c7]">
+                立即抽獎
+              </h3>
+              <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-[#c6b58f]">
+                於本頁面輸入「會員帳號」與「抽獎序號」即可進行刮獎，100% 必中！
+              </p>
+            </div>
           </div>
         </section>
 
@@ -589,7 +604,7 @@ export default function Home() {
               <div className="rounded-xl border border-[#d4af37]/20 bg-black/35 p-3.5">
                 <div className="font-semibold text-[#f7e3a1]">【現金彩金】</div>
                 <p className="mt-1 text-[#c5b48e]">
-                  憑中獎畫面與專屬兌獎碼聯繫所屬代理派彩，綁定 1 倍流水即可申請託售。
+                  憑中獎畫面與兌獎碼聯繫代理派彩，綁定 1 倍流水即可申請託售。
                 </p>
               </div>
               <div className="rounded-xl border border-[#d4af37]/20 bg-black/35 p-3.5">
@@ -610,10 +625,13 @@ export default function Home() {
             </div>
             <ol className="space-y-2.5 text-xs sm:text-sm leading-relaxed text-[#c5b48e] list-decimal list-inside">
               <li>
-                單日儲值金額以當日 00:00 ~ 23:59 為準，跨日不累積；每日上限 6 組，隔日重置。
+                單日儲值與流水金額皆以當日 00:00 ~ 23:59 為準，跨日不累積；儲值任務每日上限 6 組、流水任務每日上限 3 組（每人每日合計最高 9 組），隔日重置。
               </li>
               <li>
-                每筆儲值紀錄與序號僅限兌換一次，嚴禁重複申請、偽造截圖或任何套利行為，經查證屬實一律取消活動資格。
+                流水任務採「階梯制」擇優派發，當日達標 30 萬即領取最高 3 組，不可與 10 萬、20 萬門檻重複疊加。
+              </li>
+              <li>
+                每筆紀錄與序號僅限兌換一次，嚴禁重複申請、偽造截圖或任何套利行為，經查證屬實一律取消活動資格。
               </li>
               <li>
                 本平台與代理保有活動最終解釋、修改及終止之權利。
