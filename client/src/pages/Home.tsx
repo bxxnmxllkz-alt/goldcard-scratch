@@ -535,7 +535,7 @@ export default function Home() {
               HOW TO PARTICIPATE
             </span>
             <h2 className="mt-1 font-luxury-serif gold-foil-text text-2xl sm:text-3xl font-black tracking-wider">
-              三步驟立即開刮（每日最高 6 張）
+              三步驟立即開刮（每日最高 9 張）
             </h2>
             <ArtDecoDivider className="my-4" />
           </div>
@@ -551,7 +551,7 @@ export default function Home() {
               <div className="mt-2.5 space-y-2.5 text-xs sm:text-sm leading-relaxed text-[#c6b58f]">
                 <div>
                   <span className="font-semibold text-[#f7e3a1]">【儲值任務】</span>
-                  單日累積有效儲值每滿 10,000 元，即贈 1 組抽獎序號（可累積，每日上限 3 組）。
+                  單日累積有效儲值每滿 10,000 元，即贈 1 組抽獎序號（可累積，每日上限 6 組）。
                 </div>
                 <div>
                   <span className="font-semibold text-[#f7e3a1]">【流水任務】</span>
@@ -625,7 +625,7 @@ export default function Home() {
             </div>
             <ol className="space-y-2.5 text-xs sm:text-sm leading-relaxed text-[#c5b48e] list-decimal list-inside">
               <li>
-                單日儲值與流水金額皆以當日 00:00 ~ 23:59 為準，跨日不累積；儲值任務每日上限 3 組、流水任務每日上限 3 組（每人每日合計最高 6 組），隔日重置。
+                單日儲值與流水金額皆以當日 00:00 ~ 23:59 為準，跨日不累積；儲值任務每日上限 6 組、流水任務每日上限 3 組（每人每日合計最高 9 組），隔日重置。
               </li>
               <li>
                 流水任務採「階梯制」擇優派發，當日達標 30 萬即領取最高 3 組，不可與 10 萬、20 萬門檻重複疊加。
